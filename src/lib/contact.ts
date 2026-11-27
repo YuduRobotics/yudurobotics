@@ -1,48 +1,41 @@
 import { sendGAEvent, sendGTMEvent } from "@next/third-parties/google";
 
 export type ContactChannel = "whatsapp" | "call";
-export type ContactLineId = "primary" | "secondary";
+export type ContactLineId = "whatsapp" | "primary" | "secondary";
 
 export interface ContactLine {
   id: ContactLineId;
-  label: string;
   number: string;
   display: string;
 }
 
-export const SALES_LINES: Record<ContactLineId, ContactLine> = {
+export const WHATSAPP_LINE: ContactLine = {
+  id: "whatsapp",
+  number: "919844179961",
+  display: "+91 984 417 9961",
+};
+
+export const CALL_LINES: Record<"primary" | "secondary", ContactLine> = {
   primary: {
     id: "primary",
-    label: "Sales",
-    number: "919844179961",
-    display: "+91 984 417 9961",
+    number: "919606047527",
+    display: "+91 960 604 7527",
   },
   secondary: {
     id: "secondary",
-    label: "Alternate sales",
     number: "917975705131",
     display: "+91 797 570 5131",
   },
 };
 
-export const SALES_LINE_LIST: ContactLine[] = [
-  SALES_LINES.primary,
-  SALES_LINES.secondary,
-];
-
 export const DEFAULT_WHATSAPP_MESSAGE =
   "Hi Yudu Robotics, I would like to know more about your products.";
 
-export const whatsappUrl = (
-  line: ContactLine = SALES_LINES.primary,
-  message: string = DEFAULT_WHATSAPP_MESSAGE,
-) => `https://wa.me/${line.number}?text=${encodeURIComponent(message)}`;
+export const whatsappUrl = (message: string = DEFAULT_WHATSAPP_MESSAGE) =>
+  `https://wa.me/${WHATSAPP_LINE.number}?text=${encodeURIComponent(message)}`;
 
-export const telUrl = (line: ContactLine = SALES_LINES.primary) =>
+export const telUrl = (line: ContactLine = CALL_LINES.primary) =>
   `tel:+${line.number}`;
-
-export const contactUrl = (channel: ContactChannel, line: ContactLine, message?: string) =>
-  channel === "whatsapp" ? whatsappUrl(line, message) : telUrl(line);
 
 export const trackContact = (
   channel: ContactChannel,
@@ -56,4 +49,4 @@ export const trackContact = (
 };
 
 export const productWhatsappUrl = (productName: string) =>
-  whatsappUrl(SALES_LINES.primary, `Hi, I want to buy ${productName}`);
+  whatsappUrl(`Hi, I want to buy ${productName}`);

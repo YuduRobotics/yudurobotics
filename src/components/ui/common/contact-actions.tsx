@@ -2,11 +2,13 @@
 import { Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
+  CALL_LINES,
   ContactChannel,
   ContactLine,
-  SALES_LINES,
-  contactUrl,
+  WHATSAPP_LINE,
+  telUrl,
   trackContact,
+  whatsappUrl,
 } from "@/lib/contact";
 
 export const WhatsAppGlyph = ({ className }: { className?: string }) => (
@@ -33,8 +35,6 @@ const actionVariants = {
   solid: "bg-primary text-primary-foreground hover:opacity-90",
   outline:
     "border border-current bg-transparent hover:bg-black/5 focus-visible:ring-current",
-  inverse:
-    "bg-primary-foreground text-primary hover:opacity-90 focus-visible:ring-primary-foreground",
 } as const;
 
 export type ContactActionVariant = keyof typeof actionVariants;
@@ -53,7 +53,7 @@ interface ContactActionProps {
 
 export const ContactAction = ({
   channel,
-  line = SALES_LINES.primary,
+  line = CALL_LINES.primary,
   source,
   message,
   variant = channel === "whatsapp" ? "whatsapp" : "outline",
@@ -62,116 +62,86 @@ export const ContactAction = ({
   className,
   onActivate,
 }: ContactActionProps) => {
-  const text = label ?? (channel === "whatsapp" ? "WhatsApp" : "Call");
   const isWhatsapp = channel === "whatsapp";
+  const target = isWhatsapp ? WHATSAPP_LINE : line;
+  const text = label ?? (isWhatsapp ? "WhatsApp" : "Call");
 
   return (
     <a
-      href={contactUrl(channel, line, message)}
+      href={isWhatsapp ? whatsappUrl(message) : telUrl(line)}
       target={isWhatsapp ? "_blank" : undefined}
       rel={isWhatsapp ? "noopener noreferrer" : undefined}
-      aria-label={`${isWhatsapp ? "WhatsApp" : "Call"} ${line.display}`}
+      aria-label={isWhatsapp ? "Chat with us on WhatsApp" : `Call ${line.display}`}
       onClick={() => {
-        trackContact(channel, line, source);
+        trackContact(channel, target, source);
         onActivate?.();
       }}
       className={cn(
         "inline-flex min-w-0 items-center justify-center gap-2 rounded-full font-tthoves-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-        size === "sm" ? "h-9 px-3.5 text-sm" : "h-11 px-5 text-base",
+        size === "sm" ? "h-9 px-4 text-sm" : "h-12 px-5 text-base",
         actionVariants[variant],
         className,
       )}
     >
-      {channelIcon(channel)}
+      {channelIcon(channel, size === "md" ? "h-5 w-5" : undefined)}
       <span>{text}</span>
     </a>
   );
 };
 
-interface ContactLineCardProps {
+type Tone = "light" | "inherit";
+
+interface CallLineRowProps {
   line: ContactLine;
+  caption: string;
   source: string;
-  caption?: string;
-  message?: string;
-  tone?: "light" | "inherit";
-  emphasis?: "primary" | "secondary";
+  tone?: Tone;
   onActivate?: () => void;
-  className?: string;
 }
 
-export const ContactLineCard = ({
+export const CallLineRow = ({
   line,
-  source,
   caption,
-  message,
+  source,
   tone = "light",
-  emphasis = "primary",
   onActivate,
-  className,
-}: ContactLineCardProps) => {
-  const isPrimary = emphasis === "primary";
-  const callVariant: ContactActionVariant =
-    tone === "light" && isPrimary ? "solid" : "outline";
-
-  return (
-    <div
-      className={cn(
-        "flex h-full min-w-0 flex-col justify-between gap-3 rounded-2xl p-4",
-        tone === "light"
-          ? "bg-white shadow-sm ring-1 ring-black/5 text-gray-900"
-          : "bg-black/10",
-        className,
-      )}
-    >
-      <div className="flex min-w-0 flex-col gap-0.5">
-        {caption && (
-          <span
-            className={cn(
-              "text-xs font-tthoves",
-              tone === "light" ? "text-gray-500" : "opacity-70",
-            )}
-          >
-            {caption}
-          </span>
+}: CallLineRowProps) => (
+  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+    <div className="flex min-w-0 flex-col">
+      <span
+        className={cn(
+          "text-xs font-tthoves",
+          tone === "light" ? "text-gray-500" : "opacity-70",
         )}
-        <a
-          href={`tel:+${line.number}`}
-          onClick={() => trackContact("call", line, `${source}-number`)}
-          className={cn(
-            "w-fit font-tthoves-semiBold tracking-wide whitespace-nowrap hover:underline",
-            isPrimary ? "text-lg" : "text-base",
-          )}
-        >
-          {line.display}
-        </a>
-      </div>
-      <div className="flex flex-wrap gap-2 [&>a]:flex-1 [&>a]:basis-[7.5rem]">
-        <ContactAction
-          channel="whatsapp"
-          line={line}
-          source={source}
-          message={message}
-          size="sm"
-          variant={isPrimary ? "whatsapp" : "outline"}
-          onActivate={onActivate}
-        />
-        <ContactAction
-          channel="call"
-          line={line}
-          source={source}
-          size="sm"
-          variant={callVariant}
-          onActivate={onActivate}
-        />
-      </div>
+      >
+        {caption}
+      </span>
+      <a
+        href={telUrl(line)}
+        onClick={() => {
+          trackContact("call", line, `${source}-number`);
+          onActivate?.();
+        }}
+        className="w-fit font-tthoves-semiBold tracking-wide whitespace-nowrap hover:underline"
+      >
+        {line.display}
+      </a>
     </div>
-  );
-};
+    <ContactAction
+      channel="call"
+      line={line}
+      source={source}
+      size="sm"
+      variant="outline"
+      onActivate={onActivate}
+    />
+  </div>
+);
 
 interface SalesContactPanelProps {
   source: string;
   message?: string;
-  tone?: "light" | "inherit";
+  tone?: Tone;
   onActivate?: () => void;
   className?: string;
 }
@@ -183,24 +153,43 @@ export const SalesContactPanel = ({
   onActivate,
   className,
 }: SalesContactPanelProps) => (
-  <div className={cn("flex flex-col gap-3", className)}>
-    <ContactLineCard
-      line={SALES_LINES.primary}
-      source={`${source}-primary`}
-      caption="Sales team"
+  <div className={cn("flex w-full max-w-md flex-col gap-3", className)}>
+    <ContactAction
+      channel="whatsapp"
+      source={`${source}-whatsapp`}
       message={message}
-      tone={tone}
-      emphasis="primary"
+      label="Chat on WhatsApp"
+      className="w-full"
       onActivate={onActivate}
     />
-    <ContactLineCard
-      line={SALES_LINES.secondary}
-      source={`${source}-secondary`}
-      caption="Not reachable? Try this number or drop a message"
-      message={message}
-      tone={tone}
-      emphasis="secondary"
-      onActivate={onActivate}
-    />
+    <div
+      className={cn(
+        "flex flex-col gap-3 rounded-2xl p-4",
+        tone === "light"
+          ? "bg-white shadow-sm ring-1 ring-black/5 text-gray-900"
+          : "bg-black/10",
+      )}
+    >
+      <CallLineRow
+        line={CALL_LINES.primary}
+        caption="Or call our sales team"
+        source={`${source}-call-primary`}
+        tone={tone}
+        onActivate={onActivate}
+      />
+      <div
+        className={cn(
+          "h-px",
+          tone === "light" ? "bg-gray-100" : "bg-current opacity-15",
+        )}
+      />
+      <CallLineRow
+        line={CALL_LINES.secondary}
+        caption="Not reachable? Try this number"
+        source={`${source}-call-secondary`}
+        tone={tone}
+        onActivate={onActivate}
+      />
+    </div>
   </div>
 );

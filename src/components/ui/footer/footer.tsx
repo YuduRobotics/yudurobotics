@@ -197,7 +197,7 @@ const Footer = () => {
               <SalesContactPanel
                 source="footer-sales"
                 tone="inherit"
-                className="pt-2 sm:grid sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2"
+                className="pt-2"
               />
             </div>
             {contact_options.map((value, key) => (
