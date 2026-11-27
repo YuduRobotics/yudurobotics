@@ -112,21 +112,21 @@ export default function ProductCategories() {
 
   return (
     <div className="flex flex-col space-y-10 lg:space-y-20 py-7 lg:py-14">
-      <div className="flex flex-col space-y-2 lg:flex-row">
-        <div className="flex flex-col space-y-2 lg:space-y-6 w-[100%] md:w-[35%] lg:w-[40%] font-tthoves-semiBold">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
+        <div className="flex w-full flex-col gap-3 lg:w-52 lg:shrink-0 lg:gap-5 xl:w-60 font-tthoves-semiBold">
           <p className="text-primary font-tthoves-semiBold text-xs lg:text-start">
             Product Categories
           </p>
-          <div className="flex flex-col space-y-3 lg:ml-0 xl:ml-4 items-center ">
+          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
             {product_categories.map((category: string, i: number) => (
               <button
                 type="button"
                 key={category}
-                className={`flex justify-start rounded-xl w-full sm:p-2 sm:px-3 items-center transition-colors duration-200 font-tthoves-semiBold sm:font-bold text-sm lg:text-base cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-left text-sm font-tthoves-semiBold transition-colors duration-200 lg:w-full lg:rounded-xl lg:py-2.5 lg:text-base ${
                   selectedCategory === category ||
                   (selectedCategory === null && i === 0)
                     ? "text-primary bg-purple-100"
-                    : "hover:text-primary hover:bg-purple-50"
+                    : "bg-gray-100 hover:text-primary hover:bg-purple-50 lg:bg-transparent"
                 }`}
                 onClick={() => handleCategorySelection(category)}
               >
@@ -137,8 +137,8 @@ export default function ProductCategories() {
         </div>
         {limitedProducts.length > 0 && (
           <>
-            <div className="flex flex-col ">
-              <div className="container">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="w-full">
                 {limitedProducts.length > 0 && (
                   <ProductGrid
                     products={limitedProducts}
@@ -148,7 +148,7 @@ export default function ProductCategories() {
                 )}
               </div>
             </div>
-            <div className="hidden md:flex flex-col space-y-4 bg-card-foreground rounded-xlg lg:w-[90%] p-8 ">
+            <div className="hidden md:flex flex-col space-y-4 bg-card-foreground rounded-section p-8 lg:w-[36%] lg:shrink-0">
               <div>
                 {productDetails.image && (
                   <Image

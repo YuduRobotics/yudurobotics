@@ -114,6 +114,7 @@ const config: Config = {
         "2xl": "var(--radius-2xl)",
         "3xl": "var(--radius-3xl)",
         section: "var(--radius-section)",
+        fab: "var(--radius-fab)",
         xlg: "var(--radius-section)",
         xxl: "var(--radius-section)",
       },
