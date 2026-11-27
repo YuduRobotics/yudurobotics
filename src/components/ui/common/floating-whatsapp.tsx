@@ -13,7 +13,7 @@ import { sendGAEvent, sendGTMEvent } from "@next/third-parties/google";
 
 const FloatingWhatsApp = () => {
   // const router = useRouter();
-  const phoneNumber = "917975705131";
+  const phoneNumber = "919844179961";
   const [isOpen, setIsOpen] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
 
