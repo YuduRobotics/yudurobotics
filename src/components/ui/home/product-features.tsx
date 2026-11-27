@@ -1,24 +1,11 @@
 "use client";
-import React, { useEffect, useState } from "react";
 import JumpingButtons from "../common/jumping-buttons";
 import renderImg from "@/imgImport";
-import { Squircle } from "corner-smoothing";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { TypingAnimation } from "@/components/magicui/typing-animation";
 
 function ProductFeatures() {
-  const [cornerRadius, setCornerRadius] = useState(40);
-
-  useEffect(() => {
-    const updateCornerRadius = () => {
-      setCornerRadius(window.innerWidth >= 1024 ? 120 : 40);
-    };
-    updateCornerRadius();
-    window.addEventListener("resize", updateCornerRadius);
-    return () => window.removeEventListener("resize", updateCornerRadius);
-  }, []);
-
   const features = [
     { id: 1, text: "17 Degrees of Freedom" },
     { id: 2, text: "Full Aluminium Body" },
@@ -26,11 +13,9 @@ function ProductFeatures() {
   ];
   return (
     <>
-      <Squircle
-        cornerRadius={cornerRadius}
-        className="bg-primary text-primary-foreground px-8 lg:px-16 pt-12 sm:pt-20 tracking-wide pb-6"
+      <div
+        className="bg-primary rounded-section text-primary-foreground px-8 lg:px-16 pt-12 sm:pt-20 tracking-wide pb-6"
       >
-        {/* <div className="bg-primary rounded-xxl text-primary-foreground px-8  lg:px-16 pt-12 sm:pt-20 tracking-wide pb-6"> */}
         <div className="flex flex-col justify-between space-y-16 lg:flex-row lg:space-y-0">
           <div className="w-[100%] lg:w-[55%]">
             <p className="font-tthoves"> Newly Launched!</p>
@@ -104,7 +89,7 @@ function ProductFeatures() {
           <div className="w-[40px] h-full bg-[#ffffff] rounded-xl"></div> */}
         </div>
         {/* </div> */}
-      </Squircle>
+      </div>
     </>
   );
 }

@@ -23,9 +23,9 @@ export default function Curious({ jumppingButton }: CuriousProps) {
 
   return (
     <div className="w-full relative mb-2 ">
-      <div className="bg-primary  rounded-[2.25rem] sm:rounded-[2.5rem] p-6 sm:p-6 md:p-8 mt-16  lg:mt-40 relative shadow-xl overflow-hidden">
+      <div className="bg-primary  rounded-section p-6 sm:p-6 md:p-8 mt-16  lg:mt-40 relative shadow-xl overflow-hidden">
         {/* Gradient Blur Effect */}
-        <div className="absolute inset-0 rounded-xlg sm:rounded-xxl bg-gradient-to-r from-purple-500 via-transparent to-purple-500 opacity-50 blur-lg -z-10" />
+        <div className="absolute inset-0 rounded-section bg-gradient-to-r from-purple-500 via-transparent to-purple-500 opacity-50 blur-lg -z-10" />
 
         <div className="flex flex-col space-y-16 lg:flex-row lg:space-y-0 justify-between items-center lg:items-start py-4 px-4 sm:px-8 lg:py-8 md:px-12 lg:px-16 xl:px-20">
           {/* Text Section */}

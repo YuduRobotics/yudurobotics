@@ -122,7 +122,7 @@ export default function ProductCategories() {
               <button
                 type="button"
                 key={category}
-                className={`flex justify-start rounded-sm w-full sm:p-2  items-center font-tthoves-semiBold sm:font-bold text-sm lg:text-base cursor-pointer ${
+                className={`flex justify-start rounded-xl w-full sm:p-2 sm:px-3 items-center transition-colors duration-200 font-tthoves-semiBold sm:font-bold text-sm lg:text-base cursor-pointer ${
                   selectedCategory === category ||
                   (selectedCategory === null && i === 0)
                     ? "text-primary bg-purple-100"
@@ -190,11 +190,13 @@ export default function ProductCategories() {
                 {isAllowedFlag ? (
                   <Link
                     href={productDetails.link}
-                    className="text-primary mt-4 text-base font-bold hover:scale-125"
+                    className="group w-fit text-primary mt-4 text-base font-bold"
                   >
                     <div className="flex space-x-2 mt-4 items-center">
-                      <div>Learn More</div>
-                      <div>
+                      <div className="underline-offset-4 group-hover:underline">
+                        Learn More
+                      </div>
+                      <div className="transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none">
                         <svg
                           width="14"
                           height="14"

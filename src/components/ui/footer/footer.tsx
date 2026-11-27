@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, type JSX } from "react";
+import { useEffect, useState } from "react";
 // import JumpingButtons from "../common/jumping-buttons";
 import renderImg from "@/imgImport";
 // import ContactForm from "../common/contact-us-form";
@@ -9,9 +9,11 @@ import { usePathname } from "next/navigation";
 // import { tree } from "next/dist/build/templates/app-page";
 import FooterIcon from "./fotterIcon";
 import Link from "next/link";
-import { Hourglass } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
 import Image from "next/image";
-import { ContactAction, SalesContactPanel } from "../common/contact-actions";
+import { CallLineRow, ContactAction } from "../common/contact-actions";
+import ContactCard, { ContactDivider, ContactEmail } from "./contact-card";
+import { CALL_LINES, SUPPORT_LINE, whatsappMessageForPath } from "@/lib/contact";
 
 const Footer = () => {
   const route = [
@@ -83,41 +85,7 @@ const Footer = () => {
     7: { bgColor: "#2CF7A4", textColor: "#0A4029" },
     8: { bgColor: "#2CF7A4", textColor: "#0A4029" },
   };
-  const contact_options: {
-    type: string;
-    text: string;
-    contact_by: React.ReactNode;
-    contact_by2?: string;
-    icon_image: JSX.Element;
-  }[] = [
-    {
-      type: "Technical Support",
-      text: "Our friendly team is here to help.",
-      contact_by: "support@yudurobotics.com",
-      contact_by2: "+91 910 849 4203",
-      icon_image: <FooterIcon iconType="mail" color={iconColor[index]} />,
-    },
-    {
-      type: "Live chat",
-      text: "Message our sales team on WhatsApp.",
-      contact_by: (
-        <ContactAction
-          channel="whatsapp"
-          source="footer-live-chat"
-          label="Start a WhatsApp chat"
-          variant="outline"
-          size="sm"
-        />
-      ),
-      icon_image: <FooterIcon iconType="livechat" color={iconColor[index]} />,
-    },
-    {
-      type: "Working hours",
-      text: "Come say hello at our office HQ.",
-      contact_by: "Monday to Friday 9:00 AM to 6:00 PM",
-      icon_image: <Hourglass color={iconColor[index]} />,
-    },
-  ];
+  const accent = iconColor[index] ?? "currentColor";
 
   if (index in styles) {
     // const { bgColor: newBgColor, textColor: newTextColor } = styles[index];
@@ -126,18 +94,6 @@ const Footer = () => {
     // text1 = "I'm Ready to";
     // text2 = "Join Forces";
   }
-
-  const renderContactValue = (text?: React.ReactNode) => {
-    if (!text) return null;
-    if (typeof text !== "string") return text;
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
-      return <a href={`mailto:${text}`}>{text}</a>;
-    }
-    if (/^[+\d][\d\s-]{6,}$/.test(text)) {
-      return <a href={`tel:${text.replace(/[\s-]/g, "")}`}>{text}</a>;
-    }
-    return text;
-  };
 
   return (
     <div className="text-primary-foreground flex flex-col justify-around">
@@ -180,54 +136,91 @@ const Footer = () => {
 
         <div
           id="footer-map"
-          className="flex flex-col space-y-8 lg:flex-row lg:space-y-0 justify-between py-4 lg:py-20 "
+          className="flex flex-col gap-4 pt-8 lg:pt-12 xl:flex-row xl:items-stretch"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 py-4 lg:w-[50%] ">
-            <div className="lg:col-span-2 flex flex-col space-y-2 text-left">
-              <div>
-                <FooterIcon iconType="phone" color={iconColor[index]} />
-              </div>
-              <h1 className="font-tthoves">Sales</h1>
-              <p className="font-tthoves opacity-70">
-                Call or WhatsApp us for orders, bulk and school enquiries.
-              </p>
-              <p className="xl:text-lg md:text-base font-tthoves">
-                {renderContactValue("business@yudurobotics.com")}
-              </p>
-              <SalesContactPanel
-                source="footer-sales"
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:w-[58%]">
+            <ContactCard
+              icon={<FooterIcon iconType="phone" color={accent} />}
+              title="Sales"
+              description="Orders, bulk and school enquiries."
+            >
+              <ContactEmail email="business@yudurobotics.com" />
+              <ContactDivider />
+              <CallLineRow
+                line={CALL_LINES.primary}
+                caption="Call our sales team"
+                source="footer-call-primary"
                 tone="inherit"
-                className="pt-2"
               />
-            </div>
-            {contact_options.map((value, key) => (
-              <div key={key} className="flex flex-col space-y-2 text-left">
-                <div>{value.icon_image}</div>
-                <h1 className="font-tthoves">{value.type}</h1>
-                <p className="font-tthoves opacity-70">{value.text}</p>
-                <div className="xl:text-lg md:text-base font-tthoves">
-                  {renderContactValue(value.contact_by)}
-                </div>
-                {value.contact_by2 && (
-                  <p className="xl:text-lg md:text-base font-tthoves">
-                    {renderContactValue(value.contact_by2)}
-                  </p>
-                )}
+              <CallLineRow
+                line={CALL_LINES.secondary}
+                caption="Not reachable? Try this number"
+                source="footer-call-secondary"
+                tone="inherit"
+              />
+            </ContactCard>
+            <ContactCard
+              icon={<FooterIcon iconType="livechat" color={accent} />}
+              title="WhatsApp"
+              description="The quickest way to reach us for quotes, demos and orders."
+            >
+              <ContactAction
+                channel="whatsapp"
+                source="footer-live-chat"
+                label="Chat on WhatsApp"
+                message={whatsappMessageForPath(pathname)}
+                className="w-full"
+              />
+              <span className="text-xs font-tthoves opacity-70">
+                Opens WhatsApp with your message ready to send.
+              </span>
+            </ContactCard>
+            <ContactCard
+              icon={<FooterIcon iconType="mail" color={accent} />}
+              title="Technical Support"
+              description="Help with your products, setup and warranty."
+            >
+              <ContactEmail email="support@yudurobotics.com" />
+              <ContactDivider />
+              <CallLineRow
+                line={SUPPORT_LINE}
+                caption="Call support"
+                source="footer-call-support"
+                tone="inherit"
+              />
+            </ContactCard>
+            <ContactCard
+              icon={<MapPin color={accent} className="h-5 w-5" />}
+              title="Visit us"
+              description="Come say hello at our office in Electronic City, Bengaluru."
+            >
+              <div className="flex flex-col font-tthoves-medium">
+                <span>Monday to Friday</span>
+                <span className="opacity-70 font-tthoves">
+                  9:00 AM to 6:00 PM
+                </span>
               </div>
-            ))}
+              <ContactDivider />
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=Yudu+Robotics%2C+Electronic+City%2C+Bengaluru"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 w-fit items-center gap-2 rounded-full border border-current px-4 text-sm font-tthoves-medium hover:bg-black/5"
+              >
+                <Navigation className="h-4 w-4" aria-hidden="true" />
+                Get directions
+              </a>
+            </ContactCard>
           </div>
-          <iframe
-            title="map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.7277701730914!2d77.6595308!3d12.860851499999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae6d68e15b4c7f%3A0x26b1f4d88e3e6927!2sYudu%20Robotics!5e0!3m2!1sen!2sin!4v1740458636266!5m2!1sen!2sin"
-            // width="600"
-            height="450"
-            className="rounded-xl max-w-[600px] w-full "
-            style={{ border: 0 }}
-            // allowFullScreen=""
-            loading="lazy"
-            // referrerpolicy="no-referrer-when-downgrade"
-          />
-          {/* <ContactForm /> */}
+          <div className="xl:flex-1 min-h-[320px] overflow-hidden rounded-2xl">
+            <iframe
+              title="Yudu Robotics location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.7277701730914!2d77.6595308!3d12.860851499999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae6d68e15b4c7f%3A0x26b1f4d88e3e6927!2sYudu%20Robotics!5e0!3m2!1sen!2sin!4v1740458636266!5m2!1sen!2sin"
+              className="block h-full min-h-[320px] w-full"
+              style={{ border: 0 }}
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
 

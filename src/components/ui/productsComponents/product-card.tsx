@@ -22,9 +22,9 @@ const ProductCard: React.FC<ProductCardProps> = ({
     onClick={() => {
       handleClick();
     }}
-    className={`flex md:flex-col space-y-2 p-2 md:p-4 text-black rounded-lg transition-all duration-200 hover:bg-card-foreground hover:scale-90 
-      ${isSelected ? "bg-card-foreground scale-90" : ""}
-    `}
+    className={`flex md:flex-col space-y-2 p-2 md:p-4 text-left text-black rounded-2xl transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-card-foreground hover:-translate-y-0.5 motion-reduce:transform-none ${
+      isSelected ? "bg-card-foreground ring-1 ring-primary/20" : ""
+    }`}
   >
     {/* Product Image */}
     <div className="w-1/2 h-full flex justify-center items-center md:w-full">

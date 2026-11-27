@@ -72,6 +72,9 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           timeout: 30m
           script: |
+            export NVM_DIR="$HOME/.nvm"
+            . "$NVM_DIR/nvm.sh"
+            nvm use 20
             cd ${{ env.DEPLOY_PATH }}
             npm ci --omit=dev --legacy-peer-deps
-            pm2 restart ${{ env.PM2_APP_NAME }} --update-env
+            pm2 restart ${{ env.PM2_APP_NAME }} --interpreter "$(nvm which 20)" --update-env

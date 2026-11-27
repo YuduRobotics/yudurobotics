@@ -1,7 +1,7 @@
 import { sendGAEvent, sendGTMEvent } from "@next/third-parties/google";
 
 export type ContactChannel = "whatsapp" | "call";
-export type ContactLineId = "whatsapp" | "primary" | "secondary";
+export type ContactLineId = "whatsapp" | "primary" | "secondary" | "support";
 
 export interface ContactLine {
   id: ContactLineId;
@@ -28,8 +28,32 @@ export const CALL_LINES: Record<"primary" | "secondary", ContactLine> = {
   },
 };
 
+export const SUPPORT_LINE: ContactLine = {
+  id: "support",
+  number: "919108494203",
+  display: "+91 910 849 4203",
+};
+
 export const DEFAULT_WHATSAPP_MESSAGE =
-  "Hi Yudu Robotics, I would like to know more about your products.";
+  "Hi Yudu Robotics, I would like to know more about your robotics kits and programs.";
+
+const PAGE_TOPICS: Record<string, string> = {
+  peecee: "PeeCee TED",
+  roboki: "Roboki",
+  zing: "Zing",
+  crawl_e: "Crawl-e",
+  klaw_b: "Klaw-b",
+  plode: "the Plode app",
+  partner: "partnering with Yudu Robotics",
+};
+
+export const whatsappMessageForPath = (pathname?: string | null) => {
+  const segment = pathname?.split("/").filter(Boolean).pop()?.toLowerCase();
+  const topic = segment ? PAGE_TOPICS[segment] : undefined;
+  return topic
+    ? `Hi Yudu Robotics, I am interested in ${topic}. Could you share more details?`
+    : DEFAULT_WHATSAPP_MESSAGE;
+};
 
 export const whatsappUrl = (message: string = DEFAULT_WHATSAPP_MESSAGE) =>
   `https://wa.me/${WHATSAPP_LINE.number}?text=${encodeURIComponent(message)}`;

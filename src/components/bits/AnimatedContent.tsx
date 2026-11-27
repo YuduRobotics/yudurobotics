@@ -30,11 +30,20 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
   delay = 0,
 }) => {
   const [inView, setInView] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const frame = requestAnimationFrame(() => {
+        setReduceMotion(true);
+        setInView(true);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -72,6 +81,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
         }
       : undefined,
     config,
+    immediate: reduceMotion,
   });
 
   return (

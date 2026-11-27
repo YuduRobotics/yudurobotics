@@ -7,9 +7,8 @@ import Link from "next/link";
 
 import Footer from "@/components/ui/footer/footer";
 import renderSvg from "@/svgImport";
-import FloatingWhatsApp from "@/components/ui/common/floating-whatsapp";
+import FloatingActions from "@/components/ui/common/floating-actions";
 import { useRouter } from "next/navigation";
-import { ArrowUp } from "lucide-react";
 import Navbar from "@/components/ui/common/navbar";
 
 const ClientLayout = ({ children }: { children: React.ReactNode }) => {
@@ -25,12 +24,6 @@ const ClientLayout = ({ children }: { children: React.ReactNode }) => {
     { name: "Our Products", link: "/products", id: "products" },
     { name: "The Partner Program", link: "/partner", id: "partner" },
   ];
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
   const handleLinkClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     link: string
@@ -41,27 +34,7 @@ const ClientLayout = ({ children }: { children: React.ReactNode }) => {
     }
   };
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  // const [isSocialOpen, setIsSocialOpen] = useState(true);
-  const [showScrollToTop, setShowScrollToTop] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      // Show the button only after scrolling down 200px
-      if (window.scrollY > 350) {
-        setShowScrollToTop(true);
-      } else {
-        setShowScrollToTop(false);
-      }
-    };
-
-    // Attach scroll event listener
-    window.addEventListener("scroll", handleScroll);
-
-    // Cleanup listener on component unmount
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
 
   // const toggleDrawer = (open: boolean) => (event: any) => {
   //   setIsDrawerOpen(open);
@@ -111,7 +84,7 @@ const ClientLayout = ({ children }: { children: React.ReactNode }) => {
               {NavBarItems.map((item) => (
                 <div
                   key={item.id}
-                  className="relative group font-tthoves-semiBold hover:scale-105 transition-all ease-in-out"
+                  className="relative group font-tthoves-semiBold transition-opacity duration-200 hover:opacity-80"
                 >
                   <Link
                     href={item.link}
@@ -129,17 +102,7 @@ const ClientLayout = ({ children }: { children: React.ReactNode }) => {
       <Drawer anchor="top" open={isDrawerOpen} onClose={toggleDrawer(false)}>
         {drawerList()}
       </Drawer>
-      <FloatingWhatsApp />
-      {showScrollToTop && (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="fixed bottom-2 sm:right-4 z-40 right-2 text-white flex border-2 border-blue-950/40 justify-center items-center p-2 w-16 h-16 bg-white rounded-full shadow-lg transition-all "
-          title="Scroll to top"
-        >
-          <ArrowUp color="black" />
-        </button>
-      )}
+      <FloatingActions />
       <main className="mb-24">{children}</main>
       <div className="px-4 lg:px-28 py-4 bg-primary">
         <Footer />

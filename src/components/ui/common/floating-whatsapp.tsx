@@ -1,16 +1,18 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import renderSvg from "@/svgImport";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import ContactFormDialog from "./contact-form-dialog";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { fabClass } from "./fab";
 import { SalesContactPanel } from "./contact-actions";
 import { X } from "lucide-react";
-import { DEFAULT_WHATSAPP_MESSAGE } from "@/lib/contact";
+import { whatsappMessageForPath } from "@/lib/contact";
 
 const POPUP_KEY = "whatsappPopupShown";
 
@@ -35,12 +37,7 @@ const FloatingWhatsApp = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
 
-  const message = useMemo(() => {
-    const page = pathname?.split("/").filter(Boolean).pop();
-    if (!page) return DEFAULT_WHATSAPP_MESSAGE;
-    const pageName = page.replace(/[_-]+/g, " ");
-    return `Hi Yudu Robotics, I am interested in ${pageName}. Please share more details.`;
-  }, [pathname]);
+  const message = useMemo(() => whatsappMessageForPath(pathname), [pathname]);
 
   useEffect(() => {
     if (readSession(POPUP_KEY)) return;
@@ -57,17 +54,26 @@ const FloatingWhatsApp = () => {
         <button
           type="button"
           aria-label={isOpen ? "Close contact options" : "Chat or call us"}
-          className="fixed bottom-20 sm:right-4 right-2 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
-          style={{ zIndex: 50 }}
+          className={cn(
+            fabClass,
+            "bg-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_4px_12px_rgba(0,0,0,0.18)]",
+          )}
         >
-          <div>{renderSvg("floatingWhatsApp")}</div>
+          <Image
+            src="/assets/floatingWhatsApp.webp"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 object-contain"
+          />
         </button>
       </PopoverTrigger>
       <PopoverContent
         side="top"
         align="end"
         sideOffset={12}
-        className="w-[calc(100vw-1rem)] max-w-[340px] p-0 bg-gray-50 mr-2 md:mr-4 rounded-2xl overflow-hidden border-0 shadow-xl"
+        onOpenAutoFocus={(e) => e.preventDefault()}
+        className="w-[calc(100vw-1.5rem)] max-w-[340px] p-0 bg-gray-50 rounded-2xl overflow-hidden border-0 shadow-[0_10px_28px_rgba(0,0,0,0.2)]"
       >
         <div className="flex justify-between items-start gap-3 bg-primary px-4 py-3 text-primary-foreground">
           <div className="flex flex-col">

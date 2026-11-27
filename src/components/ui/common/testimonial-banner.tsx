@@ -15,7 +15,7 @@ export default function TestimonialBanner() {
       </div>
 
       <div className="flex overflow-hidden relative w-full">
-        <div className="flex gap-x-6 animate-mobile-scroll sm:animate-loop-scroll">
+        <div className="flex gap-x-6 animate-mobile-scroll sm:animate-loop-scroll motion-reduce:animate-none">
           <Content />
           <Content />
         </div>

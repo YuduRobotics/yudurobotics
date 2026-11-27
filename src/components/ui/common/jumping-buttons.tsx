@@ -10,6 +10,9 @@ interface JumpingButtonsProps {
   link?: string;
   onClick?: () => void;
 }
+const faceClass =
+  "relative z-10 rounded-2xl border border-green-500 text-md lg:text-lg h-20 w-32 lg:h-24 lg:w-40 flex flex-col justify-center items-center leading-tight transition-transform duration-200 ease-out hover:translate-y-2 group-hover:translate-y-2 active:translate-y-4 group-active:translate-y-4 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 group-focus-visible:ring-2 group-focus-visible:ring-white motion-reduce:transition-none";
+
 const JumpingButtons: React.FC<JumpingButtonsProps> = ({
   ishorizontal = false,
   text1,
@@ -30,9 +33,9 @@ const JumpingButtons: React.FC<JumpingButtonsProps> = ({
     >
       <div className="flex flex-col justify-center items-start">
         {link && link !== "#" ? (
-          <Link href={link}>
+          <Link href={link} className="group block rounded-2xl outline-none">
             <div
-              className="rounded-2xl border border-green-500 text-md lg:text-lg h-20 w-32  lg:h-30 lg:w-40 flex flex-col justify-center items-center transform transition duration-500 hover:translate-y-4"
+              className={faceClass}
               style={{
                 backgroundColor: bgColor || "#F00",
                 color: textColor || "#FFF",
@@ -53,7 +56,7 @@ const JumpingButtons: React.FC<JumpingButtonsProps> = ({
           <button
             type="button"
             onClick={onClick}
-            className="rounded-2xl border border-green-500 text-md lg:text-lg h-20 w-32  lg:h-30 lg:w-40 flex flex-col justify-center items-center transform transition duration-500 hover:translate-y-4"
+            className={`group outline-none ${faceClass}`}
             style={{
               backgroundColor: bgColor || "#F00",
               color: textColor || "#FFF",
@@ -72,11 +75,7 @@ const JumpingButtons: React.FC<JumpingButtonsProps> = ({
         )}
 
         <div
-          className="rounded-lg bg-[#0A4029] -mt-16 h-20 w-32 lg:h-30 lg:w-40 lg:-mt-16"
-          // style={{
-          // 	// Default text color
-          // 	border: `2px solid ${bgColor || "#000"}`,
-          // }}
+          className="rounded-2xl bg-[#0A4029] -mt-16 lg:-mt-20 h-20 w-32 lg:h-24 lg:w-40"
         />
       </div>
     </div>

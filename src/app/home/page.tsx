@@ -14,7 +14,7 @@ import Curious from "@/components/ui/common/Curious";
 import Image from "next/image";
 // import BlurText from "../../components/bits/BlurText";
 import { TextAnimate } from "@/components/magicui/text-animate";
-import AnimatedContent from "@/components/bits/AnimatedContent";
+import Reveal from "@/components/bits/Reveal";
 import type { PartnerDetail } from "@/lib/types";
 // import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import JumpingButtonsSection from "@/components/ui/home/jumping-buttons-section";
@@ -77,7 +77,7 @@ export default async function HomePage() {
 
             {/* Main Text */}
 
-            <div className="space-y-4 border">
+            <div className="space-y-4">
               {/* Main Headline */}
               <div className="font-cobaltRidge w-full text-wrap text-4xl md:text-6xl lg:text-7xl text-primary-foreground text-center md:text-left  md:w-[95%] leading-8">
                 {/* <FlipText className="text-4xl font-bold -tracking-widest text-black dark:text-white md:text-7xl md:leading-[5rem]"> */}
@@ -142,89 +142,35 @@ export default async function HomePage() {
       {/* Middle Part */}
       <div className="px-4 md:px-12 lg:px-16 text-black py-5 lg:py-10 xl:px-28 max-w-screen overflow-hidden">
         <div className="py-5 lg:py-10">
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             <GlobalAwards />
-          </AnimatedContent>
+          </Reveal>
         </div>
         <div id="product-features-component" className=" lg:mx-0 lg:py-10">
-          <AnimatedContent
-            distance={100} // Reduced from 150
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 60, friction: 14 }} // Optimized spring physics
-            initialOpacity={0.4} // Increased from 0.2
-            animateOpacity
-            scale={1.05} // Reduced from 1.1
-            threshold={0.1} // Lower threshold for earlier animation
-          >
+          <Reveal>
             <ProductFeatures />
-          </AnimatedContent>
+          </Reveal>
         </div>
         <div>
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             <ProductCatalog />
-          </AnimatedContent>
+          </Reveal>
         </div>
         <div className="py-6 w-full">
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             {/* <GlobalAwards /> */}
             <ProductCategories />
-          </AnimatedContent>
+          </Reveal>
         </div>
         <div className="w-screen -mx-4 md:-mx-12 lg:-mx-16 xl:-mx-28">
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             <TestimonialBanner />
-          </AnimatedContent>
+          </Reveal>
         </div>
         <div className=" sm:mx-0">
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             <SubscribeSection />
-          </AnimatedContent>
+          </Reveal>
         </div>
 
         {/* <div className="py-10 lg:py-20">
@@ -235,47 +181,20 @@ export default async function HomePage() {
         </div> */}
 
         <div className="py-5 lg:py-20  sm:mx-0">
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             <FAQs product="home" />
-          </AnimatedContent>
+          </Reveal>
         </div>
 
         <div className="sm:mb-24 ">
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             <GetInTouch />
-          </AnimatedContent>
+          </Reveal>
         </div>
         <div>
-          <AnimatedContent
-            distance={150}
-            direction="vertical"
-            reverse={false}
-            config={{ tension: 80, friction: 20 }}
-            initialOpacity={0.2}
-            animateOpacity
-            scale={1.1}
-            threshold={0.2}
-          >
+          <Reveal>
             <Curious jumppingButton={data?.jumppingButton || []} />
-          </AnimatedContent>
+          </Reveal>
         </div>
       </div>
     </>

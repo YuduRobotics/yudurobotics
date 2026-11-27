@@ -1,11 +1,10 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Drawer, IconButton } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
 import Navbar from "@/components/ui/common/navbar";
-import FloatingWhatsApp from "@/components/ui/common/floating-whatsapp";
+import FloatingActions from "@/components/ui/common/floating-actions";
 import renderSvg from "@/svgImport";
 
 export default function ProductInteractiveLayout({
@@ -19,24 +18,8 @@ export default function ProductInteractiveLayout({
   ];
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [showScrollToTop, setShowScrollToTop] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 350) {
-        setShowScrollToTop(true);
-      } else {
-        setShowScrollToTop(false);
-      }
-    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   const toggleDrawer =
     (open: boolean) => (event: React.MouseEvent | React.KeyboardEvent) => {
@@ -95,18 +78,7 @@ export default function ProductInteractiveLayout({
           </div>
         </Drawer>
       </div>
-
-      <FloatingWhatsApp />
-      {showScrollToTop && (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          className="fixed bottom-2 sm:right-4 z-40 right-2 text-white flex border-2 border-blue-950/40 justify-center items-center p-2 w-16 h-16 bg-white rounded-full shadow-lg transition-all "
-          title="Scroll to top"
-        >
-          <ArrowUp color="black" />
-        </button>
-      )}
+      <FloatingActions />
 
       {children}
     </div>
