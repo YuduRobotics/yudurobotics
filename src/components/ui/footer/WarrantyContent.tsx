@@ -53,7 +53,7 @@ export default function WarrantyContent() {
         </ul>
         <h3 className="text-xl mb-2 font-tthoves-medium">1.8 Process for Warranty Claims</h3>
         <p className="mb-4 font-tthoves">
-          Contact support at <a href="mailto:support@yudurobotics.com" className="text-blue-600 underline font-tthoves-medium">support@yudurobotics.com</a> or call +91 9606755032. Ship the product securely if required.
+          Contact support at <a href="mailto:support@yudurobotics.com" className="text-blue-600 underline font-tthoves-medium">support@yudurobotics.com</a> or call +91 96067 55032. Ship the product securely if required.
         </p>
         <h3 className="text-xl mb-2 font-tthoves-medium">1.9 Warranty Limitations</h3>
         <p className="mb-4 font-tthoves">Warranty applies only to the original purchaser and is non-transferable.</p>
@@ -77,7 +77,7 @@ export default function WarrantyContent() {
         <p className="mb-4 font-tthoves">
           Email: <a href="mailto:support@yudurobotics.com" className="text-blue-600 underline">support@yudurobotics.com</a>
           <br />
-          Phone: +91 910 849 4203
+          Phone: +91 96067 55032
           <br />
           Website: <a href="http://www.yudurobotics.com" className="text-blue-600 underline">www.yudurobotics.com</a>
         </p>

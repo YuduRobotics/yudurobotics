@@ -30,8 +30,8 @@ export const CALL_LINES: Record<"primary" | "secondary", ContactLine> = {
 
 export const SUPPORT_LINE: ContactLine = {
   id: "support",
-  number: "919108494203",
-  display: "+91 910 849 4203",
+  number: "919606755032",
+  display: "+91 96067 55032",
 };
 
 export const DEFAULT_WHATSAPP_MESSAGE =
