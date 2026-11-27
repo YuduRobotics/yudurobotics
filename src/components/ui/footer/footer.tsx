@@ -11,6 +11,7 @@ import FooterIcon from "./fotterIcon";
 import Link from "next/link";
 import { Hourglass } from "lucide-react";
 import Image from "next/image";
+import { ContactAction, SalesContactPanel } from "../common/contact-actions";
 
 const Footer = () => {
   const route = [
@@ -82,14 +83,13 @@ const Footer = () => {
     7: { bgColor: "#2CF7A4", textColor: "#0A4029" },
     8: { bgColor: "#2CF7A4", textColor: "#0A4029" },
   };
-  const contact_options = [
-    {
-      type: "Sales",
-      text: "For all your business needs.",
-      contact_by: "business@yudurobotics.com",
-      contact_by2: "+91 797 570 5131",
-      icon_image: <FooterIcon iconType="mail" color={iconColor[index]} />,
-    },
+  const contact_options: {
+    type: string;
+    text: string;
+    contact_by: React.ReactNode;
+    contact_by2?: string;
+    icon_image: JSX.Element;
+  }[] = [
     {
       type: "Technical Support",
       text: "Our friendly team is here to help.",
@@ -99,8 +99,16 @@ const Footer = () => {
     },
     {
       type: "Live chat",
-      text: "Our friendly team is here to help.",
-      contact_by: "start new chat",
+      text: "Message our sales team on WhatsApp.",
+      contact_by: (
+        <ContactAction
+          channel="whatsapp"
+          source="footer-live-chat"
+          label="Start a WhatsApp chat"
+          variant="outline"
+          size="sm"
+        />
+      ),
       icon_image: <FooterIcon iconType="livechat" color={iconColor[index]} />,
     },
     {
@@ -109,12 +117,6 @@ const Footer = () => {
       contact_by: "Monday to Friday 9:00 AM to 6:00 PM",
       icon_image: <Hourglass color={iconColor[index]} />,
     },
-    // {
-    //   type: "Phone",
-    //   text: "",
-    //   contact_by: "+91 960 675 5032",
-    //   icon_image: <FooterIcon iconType="phone" color={iconColor[index]} />,
-    // },
   ];
 
   if (index in styles) {
@@ -125,12 +127,9 @@ const Footer = () => {
     // text2 = "Join Forces";
   }
 
-  const handleClick = () => {
-    window.open("https://wa.me/917975705131", "_blank");
-  };
-
-  const renderContactValue = (text?: string) => {
+  const renderContactValue = (text?: React.ReactNode) => {
     if (!text) return null;
+    if (typeof text !== "string") return text;
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
       return <a href={`mailto:${text}`}>{text}</a>;
     }
@@ -174,8 +173,8 @@ const Footer = () => {
             Chat to our friendly team
           </h1>
           <h1 className="font-tthoves py-4 opacity-70">
-            We’d love to hear from you. Please fill out this form or shoot us an
-            email.
+            The fastest way to reach us is a call or WhatsApp message to our
+            sales team.
           </h1>
         </div>
 
@@ -184,42 +183,38 @@ const Footer = () => {
           className="flex flex-col space-y-8 lg:flex-row lg:space-y-0 justify-between py-4 lg:py-20 "
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 py-4 lg:w-[50%] ">
-            {contact_options.map(
-              (
-                value: {
-                  type: string;
-                  text: string;
-                  contact_by: string;
-                  icon_image: JSX.Element;
-                  contact_by2?: string;
-                },
-                key: number,
-              ) => (
-                <div
-                  key={key}
-                  className={`flex flex-col space-y-2 text-left ${
-                    value.type === "Live chat"
-                      ? "cursor-pointer"
-                      : "cursor-default"
-                  }`}
-                  onClick={() => {
-                    if (value.type === "Live chat") {
-                      handleClick(); // Trigger the Live Chat click event
-                    }
-                  }}
-                >
-                  <div>{value.icon_image}</div>
-                  <h1 className="font-tthoves">{value.type}</h1>
-                  <p className="font-tthoves opacity-70">{value.text}</p>
-                  <p className="w-[70%] xl:text-lg md:text-base font-tthoves">
-                    {renderContactValue(value.contact_by)}
-                  </p>
-                  <p className="w-[70%] xl:text-lg md:text-base font-tthoves">
+            <div className="lg:col-span-2 flex flex-col space-y-2 text-left">
+              <div>
+                <FooterIcon iconType="phone" color={iconColor[index]} />
+              </div>
+              <h1 className="font-tthoves">Sales</h1>
+              <p className="font-tthoves opacity-70">
+                Call or WhatsApp us for orders, bulk and school enquiries.
+              </p>
+              <p className="xl:text-lg md:text-base font-tthoves">
+                {renderContactValue("business@yudurobotics.com")}
+              </p>
+              <SalesContactPanel
+                source="footer-sales"
+                tone="inherit"
+                className="pt-2 sm:grid sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2"
+              />
+            </div>
+            {contact_options.map((value, key) => (
+              <div key={key} className="flex flex-col space-y-2 text-left">
+                <div>{value.icon_image}</div>
+                <h1 className="font-tthoves">{value.type}</h1>
+                <p className="font-tthoves opacity-70">{value.text}</p>
+                <div className="xl:text-lg md:text-base font-tthoves">
+                  {renderContactValue(value.contact_by)}
+                </div>
+                {value.contact_by2 && (
+                  <p className="xl:text-lg md:text-base font-tthoves">
                     {renderContactValue(value.contact_by2)}
                   </p>
-                </div>
-              ),
-            )}
+                )}
+              </div>
+            ))}
           </div>
           <iframe
             title="map"

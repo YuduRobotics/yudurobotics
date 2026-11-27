@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // mockData.js
+import { productWhatsappUrl } from "@/lib/contact";
 type ProductData = {
   heading: string;
   wordsToHighlight: { text1: string[]; text2: string[] };
@@ -356,11 +357,7 @@ export const products = [
   // },
 ];
 
-const getWhatsAppLink = (productName: string) => {
-  return `https://wa.me/917975705131?text=Hi,%20I%20want%20to%20buy%20${encodeURIComponent(
-    productName
-  )}`;
-};
+const getWhatsAppLink = productWhatsappUrl;
 
 export const mockData: { [key: string]: ProductData } = {
   home: {
