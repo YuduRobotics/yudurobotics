@@ -18,8 +18,8 @@ export const WHATSAPP_LINE: ContactLine = {
 export const CALL_LINES: Record<"primary" | "secondary", ContactLine> = {
   primary: {
     id: "primary",
-    number: "919606047527",
-    display: "+91 960 604 7527",
+    number: "919108494203",
+    display: "+91 910 849 4203",
   },
   secondary: {
     id: "secondary",
